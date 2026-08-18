@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Phonica - חנות הטלפונים הניידים והסלולר המובילה בישראל. מכשירי אפל, סמסונג, גוגל ושיאומי במחירים הטובים ביותר ובמשלוח מהיר.">
+    <title>Phonica | חנות הטלפונים המודרנית והיוקרתית ביותר</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span>Phonica</span>.
+            </a>
+
+            <div class="search-bar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" id="search-input" placeholder="חפש דגם, מותג או מפרט טכני...">
+            </div>
+
+            <div class="header-actions">
+                <button class="cart-icon-btn" onclick="openCart()" aria-label="עגלת קניות">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>הדור הבא של <span>הסמארטפונים</span> כבר כאן</h1>
+                <p>ברוכים הבאים ל-Phonica. תיהנו מחוויית קנייה חסרת פשרות של המכשירים המתקדמים בעולם. יבואן רשמי, אחריות מורחבת ומשלוחים חינם לכל חלקי הארץ.</p>
+                <div class="hero-actions-row" style="display: flex; gap: 1rem;">
+                    <a href="#catalog" class="btn btn-primary">לכל המכשירים בקטלוג</a>
+                    <button class="btn btn-secondary" onclick="openProductDetails(1)">למכשיר הדגל המוביל</button>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="./assets/hero_phone.jpg" alt="Phonica Flagship Phone" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <main class="container" id="catalog">
+        <!-- Filters Area -->
+        <section class="filters-section">
+            <div class="filters-container">
+                <div class="brand-filters">
+                    <button class="brand-btn active" data-brand="all">הכל</button>
+                    <button class="brand-btn" data-brand="apple">Apple</button>
+                    <button class="brand-btn" data-brand="samsung">Samsung</button>
+                    <button class="brand-btn" data-brand="google">Google</button>
+                    <button class="brand-btn" data-brand="xiaomi">Xiaomi</button>
+                </div>
+
+                <div class="price-filter">
+                    <label for="price-range">מחיר מקסימלי:</label>
+                    <input type="range" id="price-range" min="1000" max="6000" step="100">
+                    <span id="price-value">₪6,000</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid Area -->
+        <section class="products-section">
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be generated dynamically by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Drawer (Sidebar) -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>עגלת הקניות שלך</h3>
+            <button class="cart-close-btn" onclick="closeCart()" aria-label="סגור עגלה">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <!-- Items added to cart will appear here -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary-row">
+                <span>סך הכל לתשלום:</span>
+                <span class="total-price" id="cart-total">₪0</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkout-btn" onclick="openCheckout()" disabled>
+                המשך לביצוע הזמנה
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductModal()" aria-label="סגור מודאל">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <div id="modal-product-details">
+                <!-- Product content will render dynamically here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content checkout-modal-content">
+            <button class="modal-close" onclick="closeCheckout()" aria-label="סגור מודאל">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h2>השלמת רכישה מהירה</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="cust-name">שם מלא</label>
+                    <input type="text" id="cust-name" required placeholder="ישראל ישראלי">
+                </div>
+                <div class="form-group">
+                    <label for="cust-phone">מספר טלפון</label>
+                    <input type="tel" id="cust-phone" required placeholder="050-1234567">
+                </div>
+                <div class="form-group">
+                    <label for="cust-address">כתובת למשלוח</label>
+                    <input type="text" id="cust-address" required placeholder="הרצל 10, תל אביב">
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">שיטת תשלום</label>
+                    <select id="payment-method" required>
+                        <option value="credit">כרטיס אשראי</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="cash">מזומן לשליח</option>
+                    </select>
+                </div>
+                
+                <div class="checkout-sum-box">
+                    <span>סכום סופי:</span>
+                    <span id="checkout-total-sum">₪0</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    אשר ובצע הזמנה
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <span>Phonica</span>.
+            </a>
+            <p>© 2026 Phonica Inc. כל הזכויות שמורות.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">האתר נבנה כסימולציית הדגמה מתקדמת של חנות טלפונים.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
